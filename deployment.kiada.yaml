@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: kiada-ssl
+  name: kiada-ssl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kiada-ssl
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: kiada-ssl
+    spec:
+      initContainers:
+      - name: init-demo
+        image: docker.io/gulash/init-demo:0.1
+      - name: network-check
+        image: docker.io/gulash/network-connectivity-checker:0.1
+      containers:
+      - name: kiada
+        image: docker.io/gulash/kiada:0.2
+        stdin: true
+        ports:
+        - name: http # ≤15 символов, без "_"
+          containerPort: 8080
+      - name: envoy
+        image: docker.io/gulash/kiada-ssl-proxy:0.1
+        ports:
+        - name: https
+          containerPort: 8443
+        - name: admin
+          containerPort: 19901
+status: {}

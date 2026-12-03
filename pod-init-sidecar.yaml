@@ -1,0 +1,105 @@
+# Pod с тремя типами контейнеров:
+#   1. init-setup  — обычный init-контейнер (выполнился и завершился)
+#   2. sidecar     — native sidecar (initContainer + restartPolicy: Always)
+#   3. app         — основной контейнер
+#
+# Все пишут в общий том emptyDir, смонтированный в /shared:
+#   /shared/init.log      — только init-контейнер
+#   /shared/sidecar.log   — только sidecar
+#   /shared/app.log       — только основной контейнер
+#   /shared/timeline.log  — все три, по порядку событий
+#
+# Требуется Kubernetes >= 1.29 (native sidecar).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: init-sidecar-demo
+  labels:
+    app: init-sidecar-demo
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+
+  volumes:
+    - name: shared
+      emptyDir: {}
+
+  initContainers:
+    # 1) Обычный init-контейнер: подготовка, затем выход с кодом 0
+    - name: init-setup
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - |
+          echo "$(date '+%T') [init]    started"                  >> /shared/timeline.log
+          echo "config prepared by init at $(date '+%F %T')"     >  /shared/init.log
+          echo "hostname (pod): $(hostname)"                     >> /shared/init.log
+          sleep 3
+          echo "$(date '+%T') [init]    finished, exit 0"         >> /shared/timeline.log
+      volumeMounts:
+        - name: shared
+          mountPath: /shared
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits:   { cpu: 50m, memory: 32Mi }
+      securityContext:
+        allowPrivilegeEscalation: false
+
+    # 2) Native sidecar: стартует после init-setup, работает всё время жизни Pod'а
+    - name: sidecar
+      image: busybox:1.36
+      restartPolicy: Always            # ← делает init-контейнер sidecar'ом
+      command:
+        - sh
+        - -c
+        - |
+          echo "$(date '+%T') [sidecar] started"                  >> /shared/timeline.log
+          touch /shared/sidecar.ready
+          i=0
+          while true; do
+            i=$((i+1))
+            echo "$(date '+%T') sidecar heartbeat #$i"            >> /shared/sidecar.log
+            echo "$(date '+%T') sidecar working"
+            sleep 5
+          done
+      # kubelet не запустит app, пока эта проба не пройдёт
+      startupProbe:
+        exec:
+          command: ["test", "-f", "/shared/sidecar.ready"]
+        periodSeconds: 1
+        failureThreshold: 30
+      volumeMounts:
+        - name: shared
+          mountPath: /shared
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits:   { cpu: 50m, memory: 32Mi }
+      securityContext:
+        allowPrivilegeEscalation: false
+
+  containers:
+    # 3) Основной контейнер: стартует после init-setup и после старта sidecar
+    - name: app
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - |
+          echo "$(date '+%T') [app]     started"                  >> /shared/timeline.log
+          echo "app sees init output: $(head -n1 /shared/init.log)" > /shared/app.log
+          while true; do
+            echo "$(date '+%T') app working, sidecar lines so far: $(wc -l < /shared/sidecar.log)" >> /shared/app.log
+            echo "$(date '+%T') app working"
+            sleep 10
+          done
+      volumeMounts:
+        - name: shared
+          mountPath: /shared
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits:   { cpu: 50m, memory: 32Mi }
+      securityContext:
+        allowPrivilegeEscalation: false
