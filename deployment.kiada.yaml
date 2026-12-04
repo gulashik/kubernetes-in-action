@@ -18,6 +18,9 @@ spec:
       initContainers:
       - name: init-demo
         image: docker.io/gulash/init-demo:0.1@sha256:9cb8d92fd01db29710888b595c884e4308358638cbb734e5e51f6dcbce4cf170
+      - name: traffic-meter
+        image: docker.io/gulash/network-traffic-meter:0.1@sha256:53adb1b5ee1509fcb8751b1cf2c18344fca5293257b28285f142f33319a96237
+        restartPolicy: Always
       - name: network-check
         image: docker.io/gulash/network-connectivity-checker:0.1@sha256:5d947a0537834004a4f13404da5bfc44cc238ae9586d07cd8002df720e8de97f
       containers:
