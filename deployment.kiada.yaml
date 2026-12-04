@@ -23,6 +23,14 @@ spec:
         restartPolicy: Always
       - name: network-check
         image: docker.io/gulash/network-connectivity-checker:0.1@sha256:5d947a0537834004a4f13404da5bfc44cc238ae9586d07cd8002df720e8de97f
+      - name: envoy
+        image: docker.io/gulash/kiada-ssl-proxy:0.1@sha256:fa17ebd485df2781f4378a0f6751c415d3e0adcd459884a08244796a8250203e
+        restartPolicy: Always
+        ports:
+          - name: https
+            containerPort: 8443
+          - name: admin
+            containerPort: 9901
       containers:
       - name: kiada
         image: docker.io/gulash/kiada:0.2
@@ -30,11 +38,4 @@ spec:
         ports:
         - name: http # ≤15 символов, без "_"
           containerPort: 8080
-      - name: envoy
-        image: docker.io/gulash/kiada-ssl-proxy:0.1
-        ports:
-        - name: https
-          containerPort: 8443
-        - name: admin
-          containerPort: 9901
 status: {}
