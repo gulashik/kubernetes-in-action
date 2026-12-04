@@ -17,9 +17,9 @@ spec:
     spec:
       initContainers:
       - name: init-demo
-        image: docker.io/gulash/init-demo:0.1
+        image: docker.io/gulash/init-demo:0.1@sha256:9cb8d92fd01db29710888b595c884e4308358638cbb734e5e51f6dcbce4cf170
       - name: network-check
-        image: docker.io/gulash/network-connectivity-checker:0.1
+        image: docker.io/gulash/network-connectivity-checker:0.1@sha256:5d947a0537834004a4f13404da5bfc44cc238ae9586d07cd8002df720e8de97f
       containers:
       - name: kiada
         image: docker.io/gulash/kiada:0.2
