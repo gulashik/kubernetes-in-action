@@ -47,6 +47,13 @@ spec:
         ports:
         - name: http # ≤15 символов, без "_"
           containerPort: 8080
+        startupProbe:
+          httpGet:
+            port: http
+            path: /
+          periodSeconds: 10
+          failureThreshold: 12
+          timeoutSeconds: 10
         livenessProbe:
           httpGet:
             path: /
