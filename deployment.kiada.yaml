@@ -31,11 +31,27 @@ spec:
             containerPort: 8443
           - name: admin
             containerPort: 9901
+        livenessProbe:
+          httpGet:
+            path: /ready
+            port: admin
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
+
       containers:
       - name: kiada
-        image: docker.io/gulash/kiada:0.2
+        image: docker.io/gulash/kiada:0.2@sha256:64b8cce5332cee1484bb51c64ee8a3bb287575d80932f44fd79037c13c754f4d
         stdin: true
         ports:
         - name: http # ≤15 символов, без "_"
           containerPort: 8080
-status: {}
+        livenessProbe:
+          httpGet:
+            path: /
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
