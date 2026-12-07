@@ -34,6 +34,12 @@ spec:
                     curl -O https://luksa.github.io/kiada/book-quotes.txt && \
                     curl -O https://luksa.github.io/kiada/book-quotes.txt.dat && \
                     fortune book-quotes.txt > /usr/share/nginx/html/quote
+            preStop:
+              exec:
+                command:
+                  - nginx
+                  - -s
+                  - quit
 ---
 apiVersion: v1
 kind: Service
