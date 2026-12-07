@@ -1,0 +1,51 @@
+# kubectl exec -it pod/quote* -- sh
+# все фразы
+# cat /book-quotes.txt
+# только одна фраза
+# kubectl exec -it pod/quote* -- sh -c 'cat /usr/share/nginx/html/quote'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quote
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quote
+  template:
+    metadata:
+      labels:
+        app: quote
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - name: http
+              containerPort: 80
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - sh
+                  - -c
+                  - |
+                    apk add fortune && \
+                    curl -O https://luksa.github.io/kiada/book-quotes.txt && \
+                    curl -O https://luksa.github.io/kiada/book-quotes.txt.dat && \
+                    fortune book-quotes.txt > /usr/share/nginx/html/quote
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quote
+  labels:
+    app: quote
+spec:
+  type: LoadBalancer
+  selector:
+    app: quote
+  ports:
+    - name: http
+      port: 8081                   # порт Service
+      targetPort: http           # именованный порт контейнера (containerPort: 80)
