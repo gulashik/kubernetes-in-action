@@ -1,3 +1,4 @@
+# kubectl delete namespaces kiada
 apiVersion: v1
 kind: Namespace
 metadata:
