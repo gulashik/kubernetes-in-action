@@ -24,6 +24,18 @@ spec:
       labels:
         app: kiada-ssl
     spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            # kubectl label node book-multi-m02 kiada.app/node-role=front-end
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kiada.app/node-role
+                    operator: In
+                    values:
+                      - front-end
+
       initContainers:
       - name: init-demo
         image: docker.io/gulash/init-demo:0.1@sha256:9cb8d92fd01db29710888b595c884e4308358638cbb734e5e51f6dcbce4cf170
