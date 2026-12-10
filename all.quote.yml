@@ -29,6 +29,7 @@ spec:
       # kubectl label node book-multi-m03 kiada.app/node-role=back-end
       nodeSelector:
         kiada.app/node-role: back-end
+
       containers:
         - name: nginx
           image: nginx:1.31.11-alpine

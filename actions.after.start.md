@@ -1,0 +1,31 @@
+#### кластер создание
+```shell
+minikube start -p book-multi --driver=podman --container-runtime=containerd --nodes=3 --cpus=2 --memory=4096mb
+```
+
+### сохранить кластер
+```shell
+minikube stop -p book-multi
+```
+
+### какие кластеры доступны
+```shell
+kubectl config get-clusters  
+```
+
+### запуск тунеля
+```shell
+minikube tunnel -p book-multi
+```
+
+### ControlPlane taints - node только control plane сущности
+```shell
+# node только control plane сущности
+kubectl taint nodes book-multi node-role.kubernetes.io/control-plane:NoSchedule 
+```
+### Node Labes
+```shell
+clear
+kubectl label node book-multi-m02 kiada.app/node-role=front-end
+kubectl label node book-multi-m03 kiada.app/node-role=back-end
+```
