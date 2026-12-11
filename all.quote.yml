@@ -25,6 +25,9 @@ spec:
     metadata:
       labels:
         app: quote
+      annotations:
+        kiada.app/some-info: "some-value"
+        kiada.app/some-other-info: "some-other-value"
     spec:
       # kubectl label node book-multi-m03 kiada.app/node-role=back-end
       nodeSelector:

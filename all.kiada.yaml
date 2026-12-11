@@ -23,6 +23,9 @@ spec:
     metadata:
       labels:
         app: kiada-ssl
+      annotations:
+        kiada.app/some-info: "some-value"
+        kiada.app/some-other-info: "some-other-value"
     spec:
       affinity:
         nodeAffinity:
