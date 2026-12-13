@@ -1,6 +1,11 @@
-#### кластер создание
+### кластер создание
 ```shell
 minikube start -p book-multi --driver=podman --container-runtime=containerd --nodes=3 --cpus=2 --memory=4096mb
+```
+
+### старт кластера
+```shell
+minikube start -p book-multi
 ```
 
 ### сохранить кластер
