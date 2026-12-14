@@ -18,6 +18,12 @@ minikube stop -p book-multi
 kubectl config get-clusters  
 ```
 
+###Сделать namespace по умолчанию
+#### Она редактирует файл ~/.kube/config, а именно поле namespace в текущем контексте
+```shell
+kubectl config set-context --current --namespace=kiada
+```
+
 ### запуск тунеля
 ```shell
 minikube tunnel -p book-multi
