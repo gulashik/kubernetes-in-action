@@ -117,6 +117,11 @@ spec:
             valueFrom:
               fieldRef:
                 fieldPath: metadata.name
+          - name: REF_LOG_LEVEL
+            valueFrom:
+              configMapKeyRef:
+                name: kiada-env
+                key: LOG_LEVEL
           - name: LISTEN_PORT
             value:
               "8080"
