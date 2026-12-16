@@ -270,11 +270,32 @@ spec:
             valueFrom:
               fieldRef:
                 fieldPath: metadata.name
+          - name: POD_IP
+            valueFrom:
+              fieldRef:
+                fieldPath: status.podIP
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+          - name: NODE_IP
+            valueFrom:
+              fieldRef:
+                fieldPath: status.hostIP
           - name: REF_LOG_LEVEL
             valueFrom:
               configMapKeyRef:
                 name: kiada-env
                 key: LOG_LEVEL
+          - name: MAX_CPU_CORES
+            valueFrom:
+              resourceFieldRef:
+                resource: limits.cpu
+          - name: MAX_MEMORY_KB
+            valueFrom:
+              resourceFieldRef:
+                resource: limits.memory
+                divisor: 1k
           - name: LISTEN_PORT
             value:
               "8080"
