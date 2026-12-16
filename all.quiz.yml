@@ -1,0 +1,51 @@
+# kubectl delete namespaces kiada
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kiada
+  labels:
+    env: kiada
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quiz-api
+  namespace: kiada
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quiz-api
+  template:
+    metadata:
+      labels:
+        app: quiz-api
+      annotations:
+        kiada.app/some-info: "some-value"
+        kiada.app/some-other-info: "some-other-value"
+    spec:
+
+      containers:
+        - name: quiz-api
+          image: docker.io/gulash/quiz-api:0.1@sha256:f754d23cbf28d11e971f3b8fcadc66dcdc637241d05a43e718c26e9565a195b5
+          ports:
+            - name: http
+              containerPort: 8080
+        - name: mongo
+          image: mongo:7
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quiz-api
+  namespace: kiada
+  labels:
+    app: quiz-api
+spec:
+  type: LoadBalancer
+  selector:
+    app: quiz-api
+  ports:
+    - name: http
+      port: 8082                   # порт Service
+      targetPort: http           # именованный порт контейнера
