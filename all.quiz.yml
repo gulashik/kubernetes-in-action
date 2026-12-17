@@ -25,9 +25,20 @@ spec:
         kiada.app/some-other-info: "some-other-value"
     spec:
       volumes:
+        - name: initdb
+          emptyDir: {}
         - name: quiz-data
           emptyDir:
             sizeLimit: 1Gi
+
+      initContainers:
+        - name: installer
+          image: docker.io/gulash/quiz-initdb-script-installer:0.1@sha256:14ee7b6dba92a36f65a0ea2772be49b5a73c160e36823754628a69bfc59d696e
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: initdb
+              mountPath: /initdb.d
+
       containers:
         - name: quiz-api
           image: docker.io/gulash/quiz-api:0.1@sha256:f754d23cbf28d11e971f3b8fcadc66dcdc637241d05a43e718c26e9565a195b5
@@ -43,8 +54,9 @@ spec:
           volumeMounts:
             - name: quiz-data
               mountPath: /data/db
-
-
+            - name: initdb
+              mountPath: /docker-entrypoint-initdb.d/
+              readOnly: true
 ---
 apiVersion: v1
 kind: Service
