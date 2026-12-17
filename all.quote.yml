@@ -37,13 +37,15 @@ spec:
         - name: shared
           emptyDir: {}
 
-      containers:
+      initContainers:
         - name: quote-writer
           image: docker.io/gulash/quote-writer:0.1@sha256:6e0827aef4d5d83a42c8d0d4f4bede26b45510d8c7271e0b8e40989549beeb3c
+          restartPolicy: Always
           volumeMounts:
             - name: shared
               mountPath: /var/local/output
 
+      containers:
         - name: nginx
           image: nginx:1.31.11-alpine
           ports:
