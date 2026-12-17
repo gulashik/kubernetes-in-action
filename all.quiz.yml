@@ -24,7 +24,9 @@ spec:
         kiada.app/some-info: "some-value"
         kiada.app/some-other-info: "some-other-value"
     spec:
-
+      volumes:
+        - name: quiz-data
+          emptyDir: {}
       containers:
         - name: quiz-api
           image: docker.io/gulash/quiz-api:0.1@sha256:f754d23cbf28d11e971f3b8fcadc66dcdc637241d05a43e718c26e9565a195b5
@@ -37,6 +39,10 @@ spec:
           ports:
             - name: mongo
               containerPort: 27017
+          volumeMounts:
+            - name: quiz-data
+              mountPath: /data/db
+
 
 ---
 apiVersion: v1
