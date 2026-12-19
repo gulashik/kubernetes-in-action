@@ -28,8 +28,8 @@ spec:
         - name: initdb
           emptyDir: {}
         - name: quiz-data
-          emptyDir:
-            sizeLimit: 1Gi
+          persistentVolumeClaim:
+            claimName: quiz-data
 
       initContainers:
         - name: installer
@@ -76,3 +76,15 @@ spec:
     - name: mongo
       port: 27017
       targetPort: mongo
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: quiz-data
+spec:
+  resources:
+    requests:
+      storage: 1Gi
+  accessModes:
+    - ReadWriteOncePod
+  storageClassName: standard
