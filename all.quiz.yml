@@ -16,6 +16,8 @@ spec:
   selector:
     matchLabels:
       app: quiz-api
+  strategy:
+    type: Recreate # т.к. используется persistent volume c ReadWriteOncePod
   template:
     metadata:
       labels:
