@@ -1,6 +1,6 @@
 ### кластер создание
 ```shell
-minikube start -p book-multi --driver=podman --container-runtime=containerd --nodes=3 --cpus=2 --memory=4096mb
+minikube start -p book-multi --driver=podman --container-runtime=containerd --dns-domain=gulash.home --nodes=3 --cpus=2 --memory=4096mb
 ```
 
 ### старт кластера
@@ -39,4 +39,12 @@ kubectl taint nodes book-multi node-role.kubernetes.io/control-plane:NoSchedule
 clear
 kubectl label node book-multi-m02 kiada.app/node-role=front-end
 kubectl label node book-multi-m03 kiada.app/node-role=back-end
+```
+
+### Monitoring 
+```shell
+helm install kps prometheus-community/kube-prometheus-stack -n monitoring --create-namespace
+```
+```shell
+kubectl get pods -n monitoring -w
 ```
