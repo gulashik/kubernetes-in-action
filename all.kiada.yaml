@@ -19,7 +19,7 @@ metadata:
     kiada.app/some-other-info: "some-other-value"
 data: # хранит UTF-8 строки.
   LOG_LEVEL: "info"
-  PORT: "8080" # числа и bool — только строками в кавычках!
+  PORT: "80" # числа и bool — только строками в кавычках!
 
   HOW_TO_USE_MILTILINE: |
     `|`  `\n` внутри сохраняются; `\n` в конце сохраняется один; Использовать в конфиг-файлы (самый частый вариант)
@@ -88,7 +88,7 @@ data: # хранит UTF-8 строки.
                       address:
                         socket_address:
                           address: 127.0.0.1
-                          port_value: 8080
+                          port_value: 80
   # При монтировании через volume ключ nginx.conf станет файлом nginx.conf, а значение станет его содержимым.
   nginx.conf: |     
     server {
@@ -366,8 +366,7 @@ spec:
                 resource: limits.memory
                 divisor: 1k
           - name: LISTEN_PORT
-            value:
-              "8080"
+            value: "80"
           - name: INITIAL_STATUS_MESSAGE
             value: "My name is $(POD_NAME)."
         envFrom:
@@ -385,7 +384,7 @@ spec:
         stdin: true
         ports:
         - name: http # ≤15 символов, без "_"
-          containerPort: 8080
+          containerPort: 80
         startupProbe:
           httpGet:
             port: http
@@ -416,7 +415,7 @@ spec:
   ports:
     - name: http
       port: 8080                           # порт Service
-      targetPort: http          # имя порта контейнера → 8080
+      targetPort: http          # имя порта контейнера → 80
     - name: https
       port: 443
       targetPort: https         # → 8443 (envoy)
