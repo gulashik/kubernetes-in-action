@@ -422,3 +422,14 @@ spec:
     - name: admin
       port: 9901
       targetPort: admin         # → admin (envoy)
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kiada
+  namespace: default
+  labels:
+    app: kiada-ssl
+spec:
+  type: ExternalName
+  externalName: kiada-ssl.kiada.svc.gulash.home
