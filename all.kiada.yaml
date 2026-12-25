@@ -379,7 +379,7 @@ spec:
           - name: config-secret # имя тома из spec.volumes
             mountPath: /etc/kiada/secret
             readOnly: true
-        image: docker.io/gulash/kiada:0.4@sha256:67d294ea7bd4d9ba65a15cd5124a91bf50c2ca3bd23424ae5ba4990a3d0312cb
+        image: docker.io/gulash/kiada:0.5@sha256:6734ee9c199c0339a8ac7657d67b2da08a443ed994c9198fac0fbbb358f35cd2
         args: ["--listen-port", "$(LISTEN_PORT)"]
         stdin: true
         ports:
