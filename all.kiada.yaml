@@ -400,15 +400,10 @@ spec:
           periodSeconds: 5
           timeoutSeconds: 2
           failureThreshold: 3
-        # kubectl exec svc/kiada-ssl -c kiada -- sh -c 'touch /var/not-ready && ls -l /var/not-ready'
-        # kubectl exec svc/kiada-ssl -c kiada -- sh -c 'rm -f /var/not-ready ; ls -l /var/not-ready'
         readinessProbe:
-          exec:
-            command:
-              - test
-              - '!'
-              - -e
-              - /var/not-ready
+          httpGet:
+            port: http
+            path: /
           initialDelaySeconds: 10
           periodSeconds: 5
           failureThreshold: 3

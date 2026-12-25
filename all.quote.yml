@@ -51,6 +51,14 @@ spec:
           ports:
             - name: http
               containerPort: 80
+          readinessProbe:
+            httpGet:
+              port: http
+              path: /quote
+          livenessProbe:
+            httpGet:
+              port: http
+              path: /quote
           lifecycle:
             preStop:
               exec:
