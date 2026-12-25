@@ -335,6 +335,10 @@ spec:
       containers:
       - name: kiada
         env:
+          - name: QUOTE_URL
+            value: http://quote:8081/quote
+          - name: QUIZ_URL
+            value: http://quiz-api:8082
           - name: POD_NAME
             valueFrom:
               fieldRef:
@@ -388,13 +392,13 @@ spec:
         startupProbe:
           httpGet:
             port: http
-            path: /
+            path: /healthz/ready
           periodSeconds: 10
           failureThreshold: 12
           timeoutSeconds: 10
         livenessProbe:
           httpGet:
-            path: /
+            path: /healthz/ready
             port: http
           initialDelaySeconds: 10
           periodSeconds: 5
@@ -403,7 +407,7 @@ spec:
         readinessProbe:
           httpGet:
             port: http
-            path: /
+            path: /healthz/ready
           initialDelaySeconds: 10
           periodSeconds: 5
           failureThreshold: 3
