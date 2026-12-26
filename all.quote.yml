@@ -84,5 +84,5 @@ spec:
     app: quote
   ports:
     - name: http
-      port: 8081                   # порт Service
+      port: 8082                   # порт Service
       targetPort: http           # именованный порт контейнера (containerPort: 80)

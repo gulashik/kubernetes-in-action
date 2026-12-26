@@ -73,7 +73,7 @@ spec:
     app: quiz-api
   ports:
     - name: http
-      port: 8082                   # порт Service
+      port: 8083                   # порт Service
       targetPort: http           # именованный порт контейнера
     - name: mongo
       port: 27017

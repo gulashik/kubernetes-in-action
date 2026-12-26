@@ -336,9 +336,9 @@ spec:
       - name: kiada
         env:
           - name: QUOTE_URL
-            value: http://quote:8081/quote
+            value: http://quote:8082/quote
           - name: QUIZ_URL
-            value: http://quiz-api:8082
+            value: http://quiz-api:8083
           - name: POD_NAME
             valueFrom:
               fieldRef:
@@ -427,10 +427,10 @@ spec:
     app: kiada-ssl                      # должен совпадать с template.metadata.labels
   ports:
     - name: http
-      port: 8080                           # порт Service
+      port: 8081                           # порт Service
       targetPort: http          # имя порта контейнера → 80
     - name: https
-      port: 443
+      port: 8443
       targetPort: https         # → 8443 (envoy)
     - name: admin
       port: 9901

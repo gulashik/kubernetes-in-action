@@ -2,6 +2,17 @@
 ```shell
 minikube start -p book-multi --driver=podman --container-runtime=containerd --dns-domain=gulash.home --nodes=3 --cpus=2 --memory=4096mb
 ```
+```shell
+helm install traefik traefik/traefik -n traefik --create-namespace
+```
+```shell
+# Панель Traefik: http://localhost:8080/dashboard/
+helm upgrade traefik traefik/traefik -n traefik \
+  --reuse-values \
+  --set ingressRoute.dashboard.enabled=true \
+  --set 'ingressRoute.dashboard.entryPoints={web}' \
+  --set ports.web.exposedPort=8080
+```
 
 ### старт кластера
 ```shell
