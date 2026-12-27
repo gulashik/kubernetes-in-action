@@ -11,6 +11,10 @@ spec:
       hostnames:
         - kiada.example.com
         - api.example.com
+  # http://kiada-ssl:8081/html
+  # http://kiada.example.com:8080/html
+  # https://kiada.example.com:9443/html
+  # http://quiz-api:8083/questions/random
   containers:
     - name: desktop
       image: lscr.io/linuxserver/webtop:ubuntu-xfce
