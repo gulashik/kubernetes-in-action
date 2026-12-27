@@ -14,6 +14,10 @@ helm upgrade traefik traefik/traefik -n traefik \
   --set ports.web.exposedPort=8080 \
   --set ports.websecure.exposedPort=9443
 ```
+### UI Traefik: http://localhost:8080/dashboard/
+```shell
+open http://localhost:8080/dashboard/
+```
 
 ### старт кластера
 ```shell

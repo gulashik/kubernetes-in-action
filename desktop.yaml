@@ -6,6 +6,11 @@ metadata:
   name: desktop
   namespace: kiada
 spec:
+  hostAliases:
+    - ip: "10.101.0.181"          # значение IP INGRESS - kubectl get svc -n traefik traefik -o jsonpath='{.spec.clusterIP}{"\n"}'
+      hostnames:
+        - kiada.example.com
+        - api.example.com
   containers:
     - name: desktop
       image: lscr.io/linuxserver/webtop:ubuntu-xfce
