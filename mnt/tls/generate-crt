@@ -1,0 +1,11 @@
+# Генерация сертификата
+openssl req -x509 -newkey rsa:2048 -keyout asterisks-example-com.key -out asterisks-example-com.crt \
+  -sha256 -days 825 -nodes -subj '/CN=*.example.com' \
+  -addext 'subjectAltName = DNS:*.example.com'
+
+# Генерация заготовки манифеста
+kubectl create secret tls tls-example-com -n kiada \
+  --cert=example.crt \
+  --key=example.key \
+  --dry-run=client \
+  -o yaml > secret.asterisks.example.com.yaml

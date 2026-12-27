@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tls-example-com
+  namespace: kiada
+  labels: # метки, чтобы искать и удалять группой
+    app: kiada-ingress
+    env: prod
+type: kubernetes.io/tls
+immutable: false  # [опционально, по умолчанию false]
+data: # значения в base64
+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURDakNDQWZLZ0F3SUJBZ0lVQ2Q3Zk96d3h1bFVsM25WMkJsK3c0Y2pGNjljd0RRWUpLb1pJaHZjTkFRRUwKQlFBd0dERVdNQlFHQTFVRUF3d05LaTVsZUdGdGNHeGxMbU52YlRBZUZ3MHlOakV5TWpZeE9UQXlNVEphRncweQpPVEF6TXpBeE9UQXlNVEphTUJneEZqQVVCZ05WQkFNTURTb3VaWGhoYlhCc1pTNWpiMjB3Z2dFaU1BMEdDU3FHClNJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUURkc3JjZzhybDEvU21qN3VuQm9YYWRZNGNjL0NuNWdTSlEKNThkWjNjTnhhTXhIbnNxY3ZSK0pzb2NGb2JvUjI2YUYwd2Foc3ZQQmx1M1J6dUtZZ3BHY2VPQWsveXJRTFV5cgpCczVuYnkvWmJvSE90Q1o0VHlzeW1Fd2ltSTdGU09NeWpObkFkaTFRRGNmMDF5SERQMU9WWDg4cXI3V1NiK2ZsCjAxQkFtOUtuaytWYXljTnJGWWttU05zZUlnWGlIN21GajRaSkZ0ZHBYTFlteS9UTUpTUHpIL2x0RmFPdmZEYkkKSFJkc2dFNW1PRzB6Z2cvZU16Q0JjRytjSUxMNnd4cU9hVHdJZm15c0NieG5ZcW96R04xY25kaXk4UWs5YXppWgpDN3FMaWJkdE4wR1V0cnE3NDNBUG1IREQwdGw4YjBrOGhvUFYyUXppRzM4WEdrRmE5eExuQWdNQkFBR2pUREJLCk1CMEdBMVVkRGdRV0JCUmRhcWl0MGxPckQ2bDZLaWxMUzJ2dkZzbTllVEFQQmdOVkhSTUJBZjhFQlRBREFRSC8KTUJnR0ExVWRFUVFSTUErQ0RTb3VaWGhoYlhCc1pTNWpiMjB3RFFZSktvWklodmNOQVFFTEJRQURnZ0VCQUlmbgpXUVBFQmNoSk54b2RLZUVyNW9oU2NJRU12WWh5Tm00dmNBbnlNWjN0UE5kQ0pBR1UramZOMHFqM0JEQTVqbzBKCjVPZGErMWp3NWxYVWZsT2IzdkdEVmVycFp2SGh2Lzl1VGZCS25MVUlyYVZ1OTg1VDBqV0RwQXB3TXJBZWxXb3AKUnEzdXlCVWRlazAwQ1NMVUFMbHVhdm1HZ2ViaVhYcDlINWFnZTgrcUVBeXNDY05NOXpHWGV0Nkp2bnZBYUptdwpPYmtZemlkSFZCWkJ2R1JBVGtDM3hMOG54RUxkNW11WGZLRGFvaEgrMFZJL2U0bkhSTEpRZWpIUUhtcERoejBiCmtON3RGZ0dFcmc4QzhaVUlIa1RtUmxzR0Ywa3FqcmFheUdJSDczc0duWWlqaDBnY0tKczJWVUx5MEJhdlkxRGMKMjFjUjBqbkxmNE1IcndHR0NYaz0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktrd2dnU2xBZ0VBQW9JQkFRRGRzcmNnOHJsMS9TbWoKN3VuQm9YYWRZNGNjL0NuNWdTSlE1OGRaM2NOeGFNeEhuc3FjdlIrSnNvY0ZvYm9SMjZhRjB3YWhzdlBCbHUzUgp6dUtZZ3BHY2VPQWsveXJRTFV5ckJzNW5ieS9aYm9IT3RDWjRUeXN5bUV3aW1JN0ZTT015ak5uQWRpMVFEY2YwCjF5SERQMU9WWDg4cXI3V1NiK2ZsMDFCQW05S25rK1ZheWNOckZZa21TTnNlSWdYaUg3bUZqNFpKRnRkcFhMWW0KeS9UTUpTUHpIL2x0RmFPdmZEYklIUmRzZ0U1bU9HMHpnZy9lTXpDQmNHK2NJTEw2d3hxT2FUd0lmbXlzQ2J4bgpZcW96R04xY25kaXk4UWs5YXppWkM3cUxpYmR0TjBHVXRycTc0M0FQbUhERDB0bDhiMGs4aG9QVjJRemlHMzhYCkdrRmE5eExuQWdNQkFBRUNnZ0VBS0ZrbjBpUEsxQ244bzV6T1IxTFRDeWI3aHE5d0ZqeEYyaEtzNmZLZDZPeUoKVFRtZHAzUVdJdEh1bC94TXFJWmc0cmM2M0QvODlBMDdnRFZXY1NwR1JRT015Nzd5OUV0aVNqZ2xaWmJMVHhlNQpJVDBSU1ZFalRBU0N5c01ZTE5pc25OMGNubFlEdmkrYjVqZ25LV2xEbFlxSDRqMXpYdERtRkNKbTF6TmszZUdLCmtQZEdhbGFUZ3gyWGpiQUNBNjNKZXFCN2tBZG5yZ3QvUy95MDBxT2ZyY3RvNW80bEZpZEtsRGl4Vkd0bm1iWSsKcDRiaTlFeVBpSjJnc29EUkM5dy9NdWdQejBuc01DWGc3cGRBenRRdzNRelpndG9rR3FCZlZKSTRqUGd3eTdQWAp5L0w4NTUrdWYvV0ViQ0hKVk50OG1HME1WeDhYSWlYQllrdlU4NW91UlFLQmdRRDROVFNselZlTVk5RnQwSlJjClVqNWJKRGZqQmllTWUrdXo4Q0dUd0ZFQm82czRLSGhzd1IwOVBXQ2R4ZGtmN0w1RSs2ejY0NDhsd2s0aTFPc3oKVXV1cnpaQVRpK0g5c1J3V0JPdVViSDE3R0NPOHAxdGc4TnlCQ0pTZFBsaERoNzROUzc1b0JIMmZtUVhiaExTcwpIeGpEcHpiMnJHRDhpSzRCVjREUjZPSE1Vd0tCZ1FEa3FIVGhmRElWZmR1WFY4ejJrVG5lTkh4SUlSbFlUNDVHCjM4QkR3MlJrQ3VhOXBEc1g2U0w3RGdmRUxjb3lzSUw3TkUvQkVNSVNneTh4UlVBTDhkeDBKZUU1UGVtaTdneVEKMEtGOHhtY3hReVJIRmNFNmIxYTdVbEZzUFFhL0VxWnRRMWN4VnNwMllVSnIxSnB0WlhueWtFT01RY1JBaDFibQpsVmhFc1Zlc25RS0JnUUNZMitPTmpOV3pEekpHYUNOR2JCd2M4MFE3MjJsMTJrZUJySXh4T3dwb2NReWNiRWdsCjZoU0F4NUQ5K1gvTGFuaVBjVlBKdTJWSVFzN3VJcVNyR2hFcjRGQXZ5WUVuUlBEZ0dxMmUzZVcxYmx0cjdzR1gKQlI4M2xEbzZVTS80M3R0THd1OERqbWh6WnNFMXZSZXJ2UWI2VDd2STFNWnlJQmJSbXJzcUN6c3NJd0tCZ1FEYwpxL2FnNWtzdmtwY3FLQUlXczNFMWtWR2dDdEY2K014R2Vnb0RXNzYzRGc1QlZ3M3d0WDZjNjUxekp2M01qYXphCjRsRlY4ZVphRjJDa0hFRURSaGVMd0VMc0MyUS9hWjJXNU1IMHVVVTl0WjU5Ty9HUGc0UWdwQUVRaEpUT01pR0wKc1VHa3pDMzRzVVI0N0dWY3ptSXlSaWZxWkU0U09Jc1ZYV3dpWDBSTndRS0JnUUMxZFc4eTVKZlIvS2tkRTdmSwo5MXo0TDM2Zy90a1FpMWxhRkFuNHlBZ1A5ZFMvSDNLMjZEOWh5UVJZTVdLRGNDNWdZQTM1Q3owNUgraCs1ZWNkCkJ6Zm1tdjFFZnZZUVB4K28zWVB1cTl1UlVubG9JYVR6ZDRLQ1dnUkthaFFWSUdadWIzcWE5bTFzcUpwYUJCaE0KbVpHNlcyNllRRlMxTGxIRVFQdW9JdXRDb2c9PQotLS0tLUVORCBQUklWQVRFIEtFWS0tLS0tCg==
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kiada
+  namespace: kiada  # Ingress обязан жить в том же namespace, что и сервисы
+  labels:
+    app: kiada-ingress
+  annotations:
+    # Аннотации понимает только конкретный контроллер (здесь Traefik).
+    # web = HTTP, websecure = HTTPS. Это имена entryPoints из Helm-чарта.
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik # Какой контроллер обрабатывает этот Ingress. kubectl get ingressclass
+
+  # HTTPS расшифровывается на Traefik, дальше к подам идёт обычный HTTP.
+  tls:
+    - secretName: tls-example-com   # Secret типа kubernetes.io/tls в namespace kiada
+      hosts:                        # имена должны быть в сертификате (SAN)
+        - kiada.example.com
+        - api.example.com
+
+  rules:
+    # --- Правило 1: сайт. Выбирается по заголовку Host ---
+    - host: kiada.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix        # "/" + Prefix = любой путь
+            backend:
+              service:
+                name: kiada-ssl     # metadata.name сервиса из all.kiada.yaml
+                port:
+                  name: http        # имя порта СЕРВИСА (8081)
+
+    # --- Правило 2: API. Один хост, сервис выбирается по пути ---
+    - host: api.example.com
+      http:
+        paths:
+          - path: /quote
+            pathType: Exact         # только /quote; /quote/ и /quote/1 -> 404
+            backend:
+              service:
+                name: quote         # all.quote.yml
+                port:
+                  name: http        # имя порта СЕРВИСА (8082)
+
+          - path: /questions
+            pathType: Prefix        # /questions, /questions/random и т.д.
+            # По стандарту /questionsABC сюда НЕ подходит, но Traefik по умолчанию
+            # его пропустит (строгий режим: strictPrefixMatching=true у провайдера).
+            backend:
+              service:
+                name: quiz-api      # all.quiz.yml (в книге сервис называется quiz)
+                port:
+                  name: http        # имя порта СЕРВИСА (8083)
+        # Путь не переписывается: приложение получит ровно /quote и /questions/...

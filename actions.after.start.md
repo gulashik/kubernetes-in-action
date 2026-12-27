@@ -11,7 +11,8 @@ helm upgrade traefik traefik/traefik -n traefik \
   --reuse-values \
   --set ingressRoute.dashboard.enabled=true \
   --set 'ingressRoute.dashboard.entryPoints={web}' \
-  --set ports.web.exposedPort=8080
+  --set ports.web.exposedPort=8080 \
+  --set ports.websecure.exposedPort=9443
 ```
 
 ### старт кластера
@@ -58,4 +59,19 @@ helm install kps prometheus-community/kube-prometheus-stack -n monitoring --crea
 ```
 ```shell
 kubectl get pods -n monitoring -w
+```
+
+### UI внутри Podman 
+```shell
+# логин и пароль gulash
+podman run -d --name desktop \
+  --shm-size=1gb \
+  -p 127.0.0.1:3001:3001 \
+  -e CUSTOM_USER=gulash -e PASSWORD=gulash \
+  -v desktop-config:/config \
+  lscr.io/linuxserver/webtop:ubuntu-xfce
+```
+
+```shell
+open https://localhost:3001
 ```

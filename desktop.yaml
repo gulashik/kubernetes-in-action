@@ -1,0 +1,21 @@
+# kubectl port-forward pod/desktop 3001:3001
+# https://localhost:3001
+apiVersion: v1
+kind: Pod
+metadata:
+  name: desktop
+  namespace: kiada
+spec:
+  containers:
+    - name: desktop
+      image: lscr.io/linuxserver/webtop:ubuntu-xfce
+      ports:
+        - containerPort: 3001
+      volumeMounts:
+        - name: shm
+          mountPath: /dev/shm
+  volumes:
+    - name: shm
+      emptyDir:
+        medium: Memory
+        sizeLimit: 1Gi
