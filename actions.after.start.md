@@ -19,6 +19,18 @@ helm upgrade traefik traefik/traefik -n traefik \
 open http://localhost:8080/dashboard/
 ```
 
+```shell
+# Gateway API объекты
+kubectl apply --server-side -f \
+  https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
+```
+```shell
+# Установка и настройка Istio
+istioctl install -y \
+  --set profile=minimal \
+  --set values.pilot.resources.requests.memory=512Mi
+```
+
 ### старт кластера
 ```shell
 minikube start -p book-multi
