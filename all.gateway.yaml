@@ -1,0 +1,88 @@
+# ТОЧКА ВХОДА: какой порт открыть наружу
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: kiada-gw
+  namespace: kiada
+spec:
+  gatewayClassName: istio         # кто обслуживает: контроллер Istio
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 8081
+
+    - name: https
+      protocol: HTTPS
+      port: 8443
+      tls:
+        mode: Terminate           # TLS расшифровывает прокси
+        certificateRefs:
+          - name: kiada-tls       # Secret с сертификатом из all.kiada.yaml
+---
+# ПРАВИЛА: какой запрос в какой Service отправить
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: kiada-route
+  namespace: kiada
+spec:
+  parentRefs:
+    - name: kiada-gw                 # к какому Gateway подключиться
+  hostnames:
+    - kiada.example.com           # только запросы к этому хосту
+  rules:
+    # Приоритет зависит от точности, а не от порядка в файле:
+    #   точный путь, затем самый длинный префикс, метод, число заголовков, число параметров запроса.
+    # 1. /quote → сервис quote
+    - matches:                    # ЕСЛИ путь начинается с /quote
+        - path: { type: PathPrefix, value: /quote }
+        # Каждый дефис на этом уровне = отдельный вариант (ИЛИ).
+        # - path: { type: PathPrefix, value: /quote }   # ЕСЛИ путь начинается с /quote
+        # - headers:                                    # ИЛИ есть такой заголовок
+        #   - { name: X-App, value: quote }
+      timeouts:
+        request: 10s              # максимум на весь запрос
+        backendRequest: 2s        # максимум на одну попытку
+      retry:
+        codes: [503]              # при ответе 503 повторить
+        attempts: 3
+        backoff: 100ms            # пауза перед повтором
+      backendRefs:                # ТО отправить сюда
+        - name: quote
+          port: 8082              # порт Service, не контейнера
+          weight: 50             # просто демонстрация, т.к. сервисы одинаковые и весовое распределение бессмысленное
+        - name: quote
+          port: 8082              # порт Service, не контейнера
+          weight: 50
+
+    # 2. Ровно /quiz → случайный вопрос
+    - matches:
+        - path: { type: Exact, value: /quiz }
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplaceFullPath               # заменить путь целиком
+              replaceFullPath: /questions/random
+      backendRefs:
+        - name: quiz-api
+          port: 8083
+    # 3. /quiz → сервис quiz-api
+    - matches:
+        - path: { type: PathPrefix, value: /quiz }
+      filters:                    # ПЕРЕД отправкой изменить запрос
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplacePrefixMatch # заменить часть пути
+              replacePrefixMatch: /   # /quiz/questions/random → /questions/random
+      backendRefs:
+        - name: quiz-api
+          port: 8083
+          weight: 100
+
+    # 3. Всё остальное → kiada
+    - backendRefs:                # нет matches = подходит любой путь
+        - name: kiada-ssl
+          port: 8081
+          weight: 100
