@@ -79,7 +79,7 @@ metadata:
   labels:
     app: quote
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: quote
   ports:

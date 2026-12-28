@@ -422,7 +422,7 @@ metadata:
   labels:
     app: kiada-ssl
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: kiada-ssl                      # должен совпадать с template.metadata.labels
   ports:
