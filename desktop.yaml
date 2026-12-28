@@ -15,6 +15,13 @@ spec:
   # http://kiada.example.com:8080/html
   # https://kiada.example.com:9443/html
   # http://quiz-api:8083/questions/random
+    - ip: "10.99.22.107"          # GATEWAY API: kubectl get svc -n kiada kiada-gw-istio -o jsonpath='{.spec.clusterIP}{"\n"}'
+      hostnames:
+        - kiadagw.example.com
+  # http://kiadagw.example.com:8081/html
+  # http://kiadagw.example.com:8081/quiz/questions/random
+  # http://kiadagw.example.com:8081/quiz
+  # https://kiadagw.example.com:8443/html
   containers:
     - name: desktop
       image: lscr.io/linuxserver/webtop:ubuntu-xfce
