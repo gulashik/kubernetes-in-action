@@ -54,6 +54,7 @@ spec:
     #   точный путь, затем самый длинный префикс, метод, число заголовков, число параметров запроса.
     # 1. /quote → сервис quote
     - matches:                    # ЕСЛИ путь начинается с /quote
+        - method: GET             # И метод GET
         - path: { type: PathPrefix, value: /quote }
         # Каждый дефис на этом уровне = отдельный вариант (ИЛИ).
         # - path: { type: PathPrefix, value: /quote }   # ЕСЛИ путь начинается с /quote
