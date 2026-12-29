@@ -18,6 +18,10 @@ spec:
         mode: Terminate           # TLS расшифровывает прокси
         certificateRefs:
           - name: kiada-tls       # Secret с сертификатом из all.kiada.yaml
+    # пример для TCPRoute
+    - name: mongo # Все порты перечисляются в одном Gateway, но для каждого TCP-сервиса создаётся свой TCPRoute
+      protocol: TCP
+      port: 27018
 ---
 # ПРАВИЛА: какой запрос в какой Service отправить
 apiVersion: gateway.networking.k8s.io/v1
@@ -85,4 +89,20 @@ spec:
     - backendRefs:                # нет matches = подходит любой путь
         - name: kiada-ssl
           port: 8081
+          weight: 100
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: TCPRoute
+metadata:
+  name: kiada-mongo
+  namespace: kiada
+spec:
+  parentRefs:
+    - name: kiada-gw       # к какому Gateway подключиться
+      sectionName: mongo   # Ссылка на нужный маршрут.
+      # Все порты перечисляются в одном Gateway, но для каждого TCP-сервиса создаётся свой TCPRoute
+  rules:
+    - backendRefs:
+        - name: quiz-api
+          port: 27017
           weight: 100
