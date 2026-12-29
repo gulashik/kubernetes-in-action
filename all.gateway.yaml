@@ -43,7 +43,10 @@ metadata:
   namespace: kiada
 spec:
   parentRefs:
-    - name: kiada-gw                 # к какому Gateway подключиться
+    - { name: kiada-gw, sectionName: http }   # к какому Gateway подключиться
+    - { name: kiada-gw, sectionName: https }  # к какому Gateway подключиться
+    # или можно без ссылок на секции
+    # - { name: kiada-gw } # к какому Gateway подключиться
   hostnames:
     - kiadagw.example.com           # только запросы к этому хосту
   rules:
