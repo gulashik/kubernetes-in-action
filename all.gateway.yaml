@@ -10,18 +10,30 @@ spec:
     - name: http
       protocol: HTTP
       port: 8081
+      hostname: "*.example.com" # опциально указываем host
+      allowedRoutes:
+        namespaces:
+          from: Same # или All если можно подключаться из других namespaces
 
     - name: https
       protocol: HTTPS
       port: 8443
+      hostname: "*.example.com" # опциально указываем host
+      allowedRoutes:
+        namespaces:
+          from: Same # или All если можно подключаться из других namespaces
       tls:
         mode: Terminate           # TLS расшифровывает прокси
         certificateRefs:
           - name: kiada-tls       # Secret с сертификатом из all.kiada.yaml
+
     # пример для TCPRoute
     - name: mongo # Все порты перечисляются в одном Gateway, но для каждого TCP-сервиса создаётся свой TCPRoute
       protocol: TCP
       port: 27018
+      allowedRoutes:
+        namespaces:
+          from: Same # или All если можно подключаться из других namespaces
 ---
 # ПРАВИЛА: какой запрос в какой Service отправить
 apiVersion: gateway.networking.k8s.io/v1
@@ -85,7 +97,7 @@ spec:
           port: 8083
           weight: 100
 
-    # 3. Всё остальное → kiada
+    # 4. Всё остальное → kiada
     - backendRefs:                # нет matches = подходит любой путь
         - name: kiada-ssl
           port: 8081
