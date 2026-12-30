@@ -25,7 +25,7 @@ spec:
       tls:
         mode: Terminate           # TLS расшифровывает прокси
         certificateRefs:
-          - name: kiada-tls       # Secret с сертификатом из all.kiada.yaml
+          - { kind: Secret, name: kiada-tls } # Secret с сертификатом из all.kiada.yaml
 
     # пример для TCPRoute
     - name: mongo # Все порты перечисляются в одном Gateway, но для каждого TCP-сервиса создаётся свой TCPRoute
