@@ -55,7 +55,7 @@ spec:
     # 1. /quote → сервис quote
     - matches:                    # ЕСЛИ путь начинается с /quote
         - method: GET             # И метод GET
-        - path: { type: PathPrefix, value: /quote }
+          path: { type: PathPrefix, value: /quote }
         # Каждый дефис на этом уровне = отдельный вариант (ИЛИ).
         # - path: { type: PathPrefix, value: /quote }   # ЕСЛИ путь начинается с /quote
         # - headers:                                    # ИЛИ есть такой заголовок
@@ -102,7 +102,9 @@ spec:
           weight: 100
 
     # 4. Всё остальное → kiada
-    - backendRefs:                # нет matches = подходит любой путь
+    - matches:
+        - method: GET
+      backendRefs:                # нет matches = подходит любой путь
         - name: kiada-ssl
           port: 8081
           weight: 100
