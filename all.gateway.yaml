@@ -35,6 +35,26 @@ spec:
         namespaces:
           from: Same # или All если можно подключаться из других namespaces
 ---
+# РЕДИРЕКТ: всё, что пришло по HTTP, отправить на HTTPS
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: kiada-redirect
+  namespace: kiada
+spec:
+  parentRefs:
+    - { name: kiada-gw, sectionName: http }    # только слушатель http
+  hostnames:
+    - kiadagw.example.com
+  rules:
+    - filters:                    # нет matches = подходит любой путь и метод
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            port: 8443            # порт, который видит КЛИЕНТ
+            statusCode: 302       # пока отлаживаем, удобнее 302, т.к. 301 - постоянный редирект
+      # backendRefs не нужен: шлюз сам отвечает клиенту
+---
 # ПРАВИЛА: какой запрос в какой Service отправить
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -43,7 +63,7 @@ metadata:
   namespace: kiada
 spec:
   parentRefs:
-    - { name: kiada-gw, sectionName: http }   # к какому Gateway подключиться
+    # - { name: kiada-gw, sectionName: http }   # к какому Gateway подключиться
     - { name: kiada-gw, sectionName: https }  # к какому Gateway подключиться
     # или можно без ссылок на секции
     # - { name: kiada-gw } # к какому Gateway подключиться
