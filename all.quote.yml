@@ -18,6 +18,14 @@ metadata:
   namespace: kiada
 spec:
   replicas: 1
+  revisionHistoryLimit: 10 # глубина истории ревизий 10(default)
+  progressDeadlineSeconds: 600 # 600(default) через сколько СЕКУНД БЕЗ ПРОГРЕССА deployment помечается как ProgressDeadlineExceeded
+  minReadySeconds: 10 # 0(default) сколько под должен пробыть готовым, чтобы считаться доступным
+  strategy: # RollingUpdate(default) стратегия обновления
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0 # сколько подов может не хватать
+      maxSurge: 1 # сколько подов можно создать в процессе обновления сверх replicas
   selector:
     matchLabels:
       app: quote
@@ -48,6 +56,14 @@ spec:
       containers:
         - name: nginx
           image: nginx:1.31.11-alpine
+          restartPolicy: Always
+          resources:
+            limits:
+              cpu: 100m
+              memory: 100Mi
+            requests:
+              cpu: 50m
+              memory: 50Mi
           ports:
             - name: http
               containerPort: 80
