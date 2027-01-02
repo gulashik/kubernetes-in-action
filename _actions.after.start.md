@@ -77,6 +77,17 @@ helm install kps prometheus-community/kube-prometheus-stack -n monitoring --crea
 kubectl get pods -n monitoring -w
 ```
 
+### Deploy over apply + rollout
+```shell
+./_deploy.sh --namespace "kiada" --app "kiada-ssl" --manifest "./all.kiada.yaml"
+```
+```shell
+./_deploy.sh --namespace "kiada" --app "quote" --manifest "./all.quote.yml"
+```
+```shell
+./_deploy.sh --namespace "kiada" --app "quiz-api" --manifest "./all.quiz.yml"
+```
+
 ### UI внутри Podman 
 ```shell
 # логин и пароль gulash
