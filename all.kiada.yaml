@@ -249,10 +249,17 @@ metadata:
   name: kiada-ssl
 spec:
   replicas: 2
+  revisionHistoryLimit: 10 # глубина истории ревизий 10(default)
+  progressDeadlineSeconds: 600 # 600(default) через сколько секунд без прогресса deployment помечается как ProgressDeadlineExceeded
+  minReadySeconds: 10 # 0(default) сколько под должен пробыть готовым, чтобы считаться доступным
+  strategy: # RollingUpdate(default) стратегия обновления
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0 # сколько подов может не хватать
+      maxSurge: 1 # сколько подов можно создать в процессе обновления сверх replicas
   selector:
     matchLabels:
       app: kiada-ssl
-  strategy: {}
   template:
     metadata:
       labels:
@@ -334,7 +341,36 @@ spec:
 
       containers:
       - name: kiada
+        # ---------- 1. СКОЛЬКО РЕСУРСОВ ДАЁМ ----------
+        resources:
+          requests: # гарантия, по ней выбирается узел
+            cpu: 100m          # обычное потребление под нагрузкой
+            memory: 128Mi      # пик под нагрузкой; Mi, а не m
+          limits: # потолок
+            cpu: 500m          # превышение = замедление
+            memory: 192Mi      # пик × 1,5; превышение = OOMKilled
+        # ---------- 2. СООБЩАЕМ ЭТО ПРИЛОЖЕНИЮ ----------
+        # Приходят только целые числа, дробь округляется вверх.
+        # Поэтому единицу задаёт divisor, и она же указана в имени.
         env:
+          # Потолок CPU: для числа потоков и воркеров
+          - name: CPU_LIMIT_MILLICORES
+            valueFrom:
+              resourceFieldRef:
+                resource: limits.cpu
+                divisor: 1m      # 500m → 500; без divisor будет 1
+          # Гарантированный CPU: на него можно рассчитывать всегда
+          - name: CPU_REQUEST_MILLICORES
+            valueFrom:
+              resourceFieldRef:
+                resource: requests.cpu
+                divisor: 1m      # 100m → 100; без divisor будет 1
+          # Гарантированная память: для стартового размера кеша
+          - name: MEMORY_REQUEST_MIB
+            valueFrom:
+              resourceFieldRef:
+                resource: requests.memory
+                divisor: 1Mi     # 128Mi → 128; без divisor будут байты
           - name: QUOTE_URL
             value: http://quote:8082/quote
           - name: QUIZ_URL
@@ -360,15 +396,6 @@ spec:
               configMapKeyRef:
                 name: kiada-env
                 key: LOG_LEVEL
-          - name: MAX_CPU_CORES
-            valueFrom:
-              resourceFieldRef:
-                resource: limits.cpu
-          - name: MAX_MEMORY_KB
-            valueFrom:
-              resourceFieldRef:
-                resource: limits.memory
-                divisor: 1k
           - name: LISTEN_PORT
             value: "80"
           - name: INITIAL_STATUS_MESSAGE
